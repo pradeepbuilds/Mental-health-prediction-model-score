@@ -1,5 +1,5 @@
 // Your FastAPI endpoint
-const API_URL = "https://mental-health-prediction-model-score.onrender.com/";
+const API_URL =  "https://mental-health-prediction-model-score.onrender.com/predict";
 
 const $ = (id) => document.getElementById(id);
 const form = $("form");
