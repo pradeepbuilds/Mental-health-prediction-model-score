@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Daylight: student mental health check</title>
+  <meta name="theme-color" content="#14122b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <header class="top">
+    <h1>Daylight</h1>
+    <p>Shape your day, then see what the model estimates for your mental health score.</p>
+  </header>
+
+  <main class="layout">
+    <!-- Live 24-hour ring and result -->
+    <aside class="stage">
+      <div class="dial" id="dial">
+        <svg viewBox="0 0 320 320" role="img" aria-label="Your 24 hour day">
+          <g class="ticks" id="ticks"></g>
+          <circle class="track" cx="160" cy="160" r="118"/>
+          <g id="arcs">
+            <circle class="arc sleep" cx="160" cy="160" r="118" pathLength="24"/>
+            <circle class="arc study" cx="160" cy="160" r="118" pathLength="24"/>
+            <circle class="arc phone" cx="160" cy="160" r="118" pathLength="24"/>
+            <circle class="arc active" cx="160" cy="160" r="118" pathLength="24"/>
+          </g>
+        </svg>
+        <div class="core">
+          <div class="liquid" id="liquid"><span></span><span></span></div>
+          <div class="core-text">
+            <output id="score">24h</output>
+            <small id="scoreCaption">your day</small>
+          </div>
+        </div>
+      </div>
+
+      <ul class="legend">
+        <li class="sleep">Sleep <b id="lgSleep"></b></li>
+        <li class="study">Study <b id="lgStudy"></b></li>
+        <li class="phone">Phone <b id="lgPhone"></b></li>
+        <li class="active">Activity <b id="lgActive"></b></li>
+        <li class="free">Everything else <b id="lgFree"></b></li>
+      </ul>
+
+      <div class="verdict" id="verdict" role="status" aria-live="polite">
+        <h2 id="verdictTitle">Your estimate appears here</h2>
+        <p id="verdictText">Fill in the details and choose “Predict my score”.</p>
+      </div>
+    </aside>
+
+    <form id="form" novalidate>
+      <section class="panel">
+        <h2>About you</h2>
+        <div class="field">
+          <label for="Age">Age <output for="Age"></output></label>
+          <input type="range" id="Age" name="Age" min="10" max="60" value="21">
+        </div>
+        <fieldset class="field">
+          <legend>Gender</legend>
+          <div class="segmented" data-name="Gender" data-options="Male|Female" data-value="Female"></div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Academic level</legend>
+          <div class="segmented" data-name="Academic_Level" data-options="High School|Undergraduate|Graduate" data-value="Undergraduate"></div>
+        </fieldset>
+        <div class="field">
+          <label for="Country">Country</label>
+          <select id="Country" name="Country">
+            <option>India</option><option>USA</option><option>UK</option><option>Canada</option>
+            <option>Australia</option><option>Germany</option><option>France</option>
+            <option>Mexico</option><option>Turkey</option><option>Other</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Your phone</h2>
+        <fieldset class="field">
+          <legend>Most used app</legend>
+          <div class="chips" data-name="Most_Used_Platform" data-value="Instagram"
+               data-options="Instagram|YouTube|WhatsApp|TikTok|Snapchat|Facebook|Twitter|LinkedIn|LINE|KakaoTalk|VKontakte|WeChat"></div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Main reason you use it</legend>
+          <div class="segmented wrap" data-name="Purpose_Of_Use" data-options="Entertainment|Education|Networking|News" data-value="Entertainment"></div>
+        </fieldset>
+        <div class="field phone">
+          <label for="Avg_Daily_Usage_Hours">Daily phone use <output for="Avg_Daily_Usage_Hours" data-unit="h"></output></label>
+          <input type="range" id="Avg_Daily_Usage_Hours" name="Avg_Daily_Usage_Hours" min="0" max="24" step="0.5" value="5">
+        </div>
+        <div class="field">
+          <label for="Daily_Unlocks">Unlocks per day <output for="Daily_Unlocks"></output></label>
+          <input type="range" id="Daily_Unlocks" name="Daily_Unlocks" min="0" max="500" step="5" value="170">
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Your day</h2>
+        <div class="field sleep">
+          <label for="Sleep_Hours_Per_Night">Sleep per night <output for="Sleep_Hours_Per_Night" data-unit="h"></output></label>
+          <input type="range" id="Sleep_Hours_Per_Night" name="Sleep_Hours_Per_Night" min="0" max="24" step="0.5" value="7">
+        </div>
+        <div class="field study">
+          <label for="Study_Hours">Study per day <output for="Study_Hours" data-unit="h"></output></label>
+          <input type="range" id="Study_Hours" name="Study_Hours" min="0" max="24" step="0.5" value="3">
+        </div>
+        <div class="field active">
+          <label for="Physical_Activity_Hours">Physical activity <output for="Physical_Activity_Hours" data-unit="h"></output></label>
+          <input type="range" id="Physical_Activity_Hours" name="Physical_Activity_Hours" min="0" max="24" step="0.5" value="1.5">
+        </div>
+        <fieldset class="field">
+          <legend>Stress level</legend>
+          <div class="segmented" data-name="Stress_Level" data-options="Low|Medium|High|Very High" data-value="Medium"></div>
+        </fieldset>
+      </section>
+
+      <div class="actions">
+        <p class="error" id="error" role="alert" hidden></p>
+        <button type="submit" id="submit"><span>Predict my score</span></button>
+      </div>
+    </form>
+  </main>
+
+  <footer>This is a machine learning estimate, not a medical diagnosis.</footer>
+  <script src="script.js"></script>
+</body>
+</html>
